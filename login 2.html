@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nyambile_Tech_Lab_Tz</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #101d35, #0875a5);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.container {
+    width: 90%;
+    max-width: 400px;
+    background: white;
+    color: #222;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 25px #0005;
+}
+
+.brand {
+    color: #0875a5;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+button, .follow {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    background: #0875a5;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+button:hover, .follow:hover {
+    background: #055477;
+}
+
+#profile {
+    display: none;
+}
+
+.profile-icon {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    margin: 15px auto;
+    background: linear-gradient(45deg, #feda75, #d62976, #4f5bd5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.message {
+    color: red;
+    font-size: 14px;
+}
+
+.logout {
+    background: #555;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div class="container" id="login">
+
+    <div class="brand">Nyambile_Tech_Lab_Tz</div>
+
+    <p>WELCOME TO MY PLATFORM</p>
+
+    <h2>LOGIN</h2>
+
+    <p>Enter your details to continue</p>
+
+    <form onsubmit="loginUser(event)">
+
+        <input
+        type="text"
+        id="username"
+        placeholder="Enter Your Name"
+        required>
+
+        <input
+        type="password"
+        id="password"
+        placeholder="Enter Your Password"
+        required>
+
+        <button type="submit">LOGIN</button>
+
+    </form>
+
+    <p class="message" id="message"></p>
+
+    <p>Powered by Nyambile Tech Lab TZ</p>
+
+</div>
+
+
+<!-- INSTAGRAM PROFILE PAGE -->
+
+<div class="container" id="profile">
+
+    <div class="brand">Nyambile_Tech_Lab_Tz</div>
+
+    <h2>Welcome!</h2>
+
+    <p id="welcome"></p>
+
+    <div class="profile-icon">NT</div>
+
+    <h2>Nyambile_Tech_Labs_Tz</h2>
+
+    <p>Official Instagram Account</p>
+
+    <p>Technology | Innovation | Engineering</p>
+
+    <a
+    class="follow"
+    href="https://www.instagram.com/Nyambile_Tech_Labs_Tz/"
+    target="_blank"
+    rel="noopener noreferrer">
+        FOLLOW ON INSTAGRAM
+    </a>
+
+    <button class="logout" onclick="logoutUser()">
+        LOGOUT
+    </button>
+
+</div>
+
+
+<script>
+
+function loginUser(event) {
+
+    event.preventDefault();
+
+    let username =
+    document.getElementById("username").value.trim();
+
+    let password =
+    document.getElementById("password").value;
+
+    if (username !== "" && password.trim() !== "") {
+
+        document.getElementById("login").style.display = "none";
+
+        document.getElementById("profile").style.display = "block";
+
+        document.getElementById("welcome").innerHTML =
+        "Welcome, " + username;
+
+    } else {
+
+        document.getElementById("message").innerHTML =
+        "Please enter your details!";
+    }
+}
+
+function logoutUser() {
+
+    document.getElementById("profile").style.display = "none";
+
+    document.getElementById("login").style.display = "block";
+
+    document.getElementById("username").value = "";
+
+    document.getElementById("password").value = "";
+
+    document.getElementById("message").innerHTML = "";
+}
+
+</script>
+
+</body>
+</html>
